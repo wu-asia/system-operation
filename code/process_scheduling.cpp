@@ -49,29 +49,38 @@ void calculateResults(vector<Process>& processes) {
     }
 }
 
-// 输出甘特图
 void printGanttChart(const vector<ScheduleItem>& schedule) {
-    cout << endl;
-    cout << "进程执行时间图：" << endl;
+    cout << "\n进程执行时间图：\n";
 
     if (schedule.empty()) {
         return;
     }
 
-    // 输出进程名称
+    const int cellWidth = 3;
+
+    // 第一行：输出进程执行区间
     for (const auto& item : schedule) {
-        cout << "| " << item.processName << " ";
-    }
-    cout << "|" << endl;
+        cout << "|";
 
-    // 输出时间刻度
-    cout << schedule.front().startTime;
+        int leftSpace = (cellWidth - 1) / 2;
+        int rightSpace = cellWidth - 1 - leftSpace;
+
+        cout << string(leftSpace, ' ')
+             << item.processName
+             << string(rightSpace, ' ');
+    }
+    cout << "|\n";
+
+    // 第二行：输出时间刻度
+    cout << left << setw(cellWidth + 1)
+         << schedule.front().startTime;
 
     for (const auto& item : schedule) {
-        cout << setw(4) << item.endTime;
+        cout << left << setw(cellWidth + 1)
+             << item.endTime;
     }
 
-    cout << endl;
+    cout << "\n";
 }
 
 // 输出统计结果
@@ -208,8 +217,9 @@ void SRTF(vector<Process>& processes) {
 // 算法二：时间片轮转（RR）
 
 void RR(vector<Process>& processes, int quantum) {
-    cout << "      时间片轮转算法（RR）" << endl;
-    cout << "      时间片长度：" << quantum << endl;
+    cout << endl;
+    cout << "时间片轮转算法（RR）" << endl;
+    cout << "时间片长度：" << quantum << endl;
 
     vector<ScheduleItem> schedule;
     queue<int> readyQueue;
@@ -254,7 +264,8 @@ void RR(vector<Process>& processes, int quantum) {
         readyQueue.pop();
 
         // 执行一个时间片
-        int runTime = min(quantum, processes[index].remainingTime);
+        int runTime = min(quantum, 
+            processes[index].remainingTime);
 
         if (!schedule.empty() &&
             schedule.back().processName ==
