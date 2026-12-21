@@ -1,0 +1,104 @@
+
+\documentclass[UTF8,a4paper,12pt,oneside]{ctexbook}
+
+% ==========================
+% 宏包
+% ==========================
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% ==========================
+% 页面设置
+% ==========================
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% 行距
+\onehalfspacing
+
+% ==========================
+% 标题格式
+% ==========================
+
+% section 标题左对齐
+\titleformat{\section}
+  {\normalfont\zihao{4}\bfseries}
+  {\thesection}
+  {1em}
+  {}
+
+% 章节编号格式
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+
+% ==========================
+% 目录设置
+% ==========================
+
+% 目录深度：显示到 section
+\setcounter{tocdepth}{1}
+
+% ==========================
+% 页眉页脚设置
+% ==========================
+
+% 清空默认页眉页脚
+\pagestyle{fancy}
+\fancyhf{}
+
+% 页脚居中显示页码
+\fancyfoot[C]{\thepage}
+
+% 取消页眉横线和页脚横线
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 章节首页也采用相同格式
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% ==========================
+% 正文开始
+% ==========================
+\begin{document}
+
+% ==========================
+% 封面
+% ==========================
+\input{cover}
+
+% ==========================
+% 目录
+% ==========================
+\frontmatter
+
+\tableofcontents
+
+% ==========================
+% 正文
+% ==========================
+\mainmatter
+
+% 实验一
+\input{chapters/experiment1}
+
+% 实验二
+\input{chapters/experiment2}
+
+% 实验三
+\input{chapters/experiment3}
+
+\end{document}
