@@ -1,7 +1,7 @@
 \documentclass[UTF8,a4paper,12pt,oneside]{ctexbook}
 
 % ==========================
-% 宏包
+% 基础宏包
 % ==========================
 \usepackage{geometry}
 \usepackage{graphicx}
@@ -15,6 +15,10 @@
 \usepackage{adjustbox}
 \usepackage{placeins}
 \usepackage{float}
+\usepackage{booktabs}
+
+% 绘图配置：见 flowchart.tex
+\input{flowchart}
 
 % ==========================
 % 页面设置
@@ -41,18 +45,13 @@
   {1em}
   {}
 
-  % ==========================
-% chapter 标题格式
-% ==========================
-
-% 标题左对齐，调整标题上下间距
+% chapter 标题格式：左对齐，调整上下间距
 \titleformat{\chapter}[hang]
   {\normalfont\zihao{2}\bfseries}
   {\thechapter}
   {1em}
   {}
 
-% 标题前后间距
 \titlespacing*{\chapter}
   {0pt}    % 左侧缩进
   {-20pt}  % 标题上方间距
@@ -71,15 +70,9 @@
 % ==========================
 % 页眉页脚设置
 % ==========================
-
-% 清空默认页眉页脚
 \pagestyle{fancy}
 \fancyhf{}
-
-% 页脚居中显示页码
 \fancyfoot[C]{\thepage}
-
-% 取消页眉横线和页脚横线
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
@@ -89,6 +82,28 @@
     \fancyfoot[C]{\thepage}
     \renewcommand{\headrulewidth}{0pt}
     \renewcommand{\footrulewidth}{0pt}
+}
+
+% ==========================
+% 代码清单样式
+% ==========================
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{gray!90},
+    stringstyle=\color{red!70!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    rulecolor=\color{black!25},
+    backgroundcolor=\color{gray!3},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    xleftmargin=8pt,
+    framexleftmargin=6pt
 }
 
 % ==========================

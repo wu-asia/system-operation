@@ -1,99 +1,237 @@
-
 \chapter{实验二 进程的同步与互斥}
 
 % ==========================
 % 2.1 实验内容
 % ==========================
 \section{实验目的}
-分析进程争用资源的现象，学习解决进程互斥的方法。
+
+在多道程序环境下，多个进程可能同时访问共享资源，
+若不加约束，将导致数据不一致等错误结果。
+本实验通过分析进程争用共享资源（仓库/缓冲区）的现象，
+理解临界区、互斥与同步的基本概念，
+掌握利用信号量机制解决生产者--消费者问题的方法，
+并体会阻塞与唤醒在进程协作中的作用。
 
 \section{实验内容}
 
-% 在此填写实验目的、实验要求和具体内容。
+用程序实现经典的生产者--消费者问题。问题描述如下：
+仓库最多可存放 $k$ 件产品。生产者每生产一件产品，就尝试将其放入仓库，
+若仓库已满，则生产者阻塞等待空位；
+消费者每次从仓库中取出一件产品进行消费，
+若仓库为空，则消费者阻塞等待产品入库。
+生产者和消费者之间存在如下约束关系：
 
-用程序实现生产者—消费者问题。具体问题描述：
-仓库最多可存放k件产品。生产者每生产一件产品，
-就尝试将其放入仓库。若仓库已满，生产者等待空位。
-消费者每次从仓库中取出一件产品，然后进行消费。
-若仓库为空，消费者等待产品入库。
+\begin{enumerate}
+    \item 消费者只能在仓库非空时取产品，生产者只能在仓库非满时放产品，此为\textbf{同步}关系；
+    \item 同一时刻只允许一个进程访问缓冲区，此为\textbf{互斥}关系。
+\end{enumerate}
 
-
-\textbf{数据结构：}
+\textbf{数据结构与信号量定义：}
 
 \begin{itemize}
-    \item Producer - 生产者进程，Consumer - 消费者进程
-    \item buffer: array [0..k-1] of integer;
-    \item in, out: 0..k-1; in 记录第一个空缓冲区，out 记录第一个不空的缓冲区
-    \item s1,s2,mutex: semaphore; s1 控制缓冲区不满，s2 控制缓冲区不空，mutex 保护临界区；
-    \item 初始化 s1=k，s2=0，mutex=1，in=out=0
+    \item \texttt{Producer} 为生产者进程，\texttt{Consumer} 为消费者进程；
+    \item \texttt{buffer: array [0..k-1] of integer} 为循环缓冲区；
+    \item \texttt{in, out: 0..k-1}，\texttt{in} 指向第一个空缓冲区，\texttt{out} 指向第一个非空缓冲区；
+    \item \texttt{s1, s2, mutex} 为信号量：\texttt{s1} 控制缓冲区不满（空位数量），
+          \texttt{s2} 控制缓冲区不空（产品数量），\texttt{mutex} 保护临界区；
+    \item 初始值为 \texttt{s1=k}，\texttt{s2=0}，\texttt{mutex=1}，\texttt{in=out=0}。
 \end{itemize}
+
+各信号量的作用可归纳为表~\ref{tab:semaphores}。
+
+\begin{table}[H]
+    \centering
+    \caption{信号量的含义与初值}
+    \label{tab:semaphores}
+    \begin{tabular}{llll}
+        \toprule
+        信号量 & 含义 & 初值 & 主要使用者 \\
+        \midrule
+        \texttt{s1} & 空闲缓冲区数量（空位数） & $k$ & 生产者 \texttt{P}，消费者 \texttt{V} \\
+        \texttt{s2} & 已存放的产品数量 & 0 & 消费者 \texttt{P}，生产者 \texttt{V} \\
+        \texttt{mutex} & 缓冲区互斥访问标志 & 1 & 生产者与消费者 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+基于上述信号量的经典解法如下：
 
 \begin{verbatim}
 producer(生产者进程):
-   item_Type item; 
-  { 
-     while (true) 
-     { 
-       produce(&item);
-       p(s1); 
-       p(mutex); 
-       buffer[in]:=item; 
-       in:=(in+1) mod k; 
-       v(mutex); 
-       v(s2); 
-     } 
-  } 
+  item_Type item;
+  {
+    while (true)
+    {
+      produce(&item);           // 生产一件产品
+      p(s1);                    // 申请一个空位
+      p(mutex);                 // 进入临界区
+      buffer[in] := item;
+      in := (in + 1) mod k;
+      v(mutex);                 // 退出临界区
+      v(s2);                    // 产品数加一，唤醒消费者
+    }
+  }
 
-  consumer(消费者进程): 
-   item_Type item; 
-  { 
-     while (true) 
-     { 
-       p(s2); 
-       p(mutex); 
-        item:=buffer[out]; 
-        out:=(out+1) mod k; 
-        v(mutex); 
-        v(s1); 
-     consume(item);
-     } 
-   }
+consumer(消费者进程):
+  item_Type item;
+  {
+    while (true)
+    {
+      p(s2);                    // 申请一个产品
+      p(mutex);                 // 进入临界区
+      item := buffer[out];
+      out := (out + 1) mod k;
+      v(mutex);                 // 退出临界区
+      v(s1);                    // 空位数加一，唤醒生产者
+      consume(item);            // 消费产品
+    }
+  }
 \end{verbatim}
 
 \section{实验要求}
-每次存取后，输出操作类型、产品编号和当前库存量。
-演示满仓和空仓时进程的阻塞与唤醒，说明各信号量的作用。
 
-
-
+每次存取产品后，输出操作类型、产品编号和当前库存量；
+演示仓库满时生产者的阻塞与仓库空时消费者的阻塞，
+以及相应的唤醒过程；说明各信号量的作用，
+并分析若缺少互斥保护或 \texttt{P} 操作顺序颠倒会产生何种后果。
 
 % ==========================
 % 2.2 算法描述
 % ==========================
 \section{算法描述}
 
-% 在此填写算法原理、设计思路和流程。
+\subsection{问题模型}
 
+本实验采用生产者线程和消费者线程模拟产品的生产与消费过程，
+使用长度为 $k$ 的循环缓冲区存储产品，
+并通过互斥锁（\texttt{mutex}）和条件变量（\texttt{notFull}、\texttt{notEmpty}）
+实现线程间的同步与互斥。其结构模型如图~\ref{fig:pc-model} 所示。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.8cm and 1.0cm,
+        box/.style={draw=blue!70!black, fill=blue!8, rounded corners,
+                    minimum width=2.2cm, minimum height=1.0cm, align=center, font=\small},
+        slot/.style={draw=black!70, minimum width=1.0cm, minimum height=0.9cm,
+                     font=\footnotesize},
+        sem/.style={draw=orange!80!black, fill=orange!10, rounded corners,
+                    font=\footnotesize, align=center}
+    ]
+        % 生产者
+        \node[box] (producer) at (0,0) {生产者\\Producer};
+        % 缓冲区槽位（绝对定位，避免与生产者框重叠）
+        \foreach \i in {0,1,2,3,4}{
+            \node[slot] (s\i) at ({2.85+\i*1.15},0) { };
+        }
+        \node at (4.15,0.85) (bufname) {循环缓冲区 buffer（$k=5$）};
+        % 消费者
+        \node[box] (consumer) at (9.3,0) {消费者\\Consumer};
+        % 指针标注
+        \node[below=0.12cm of s0, font=\footnotesize, red!70!black] (inp) {in};
+        \node[below=0.12cm of s3, font=\footnotesize, green!60!black] (outp) {out};
+        % 箭头
+        \draw[flow] (producer.east) -- (s0.west);
+        \draw[flow] (s4.east) -- (consumer.west);
+        % 信号量（节点名避免与缓冲区槽位冲突）
+        \node[sem] (sem1) at (2.0,-1.8) {$s1=k$\\空位数};
+        \node[sem] (semMutex) at (5.0,-1.8) {$mutex=1$\\互斥锁};
+        \node[sem] (sem2) at (8.8,-1.8) {$s2=0$\\产品数};
+        \draw[flow, gray] (sem1.north) -- (producer.south west);
+        \draw[flow, gray] (semMutex.north) -- (s2.south);
+        \draw[flow, gray] (sem2.north) -- (consumer.south east);
+    \end{tikzpicture}
+    \caption{生产者--消费者问题结构模型}
+    \label{fig:pc-model}
+\end{figure}
+
+生产者生产产品后，首先通过 \texttt{P(s1)} 检查是否存在空位，
+若仓库已满则阻塞等待；获得空位后再通过 \texttt{P(mutex)} 进入临界区，
+将产品写入缓冲区并更新 \texttt{in} 指针，
+退出临界区后通过 \texttt{V(s2)} 增加产品计数并唤醒消费者。
+消费者通过 \texttt{P(s2)} 检查是否有产品，若仓库为空则阻塞等待；
+随后进入临界区取出产品并更新 \texttt{out} 指针，
+退出临界区后通过 \texttt{V(s1)} 释放空位并唤醒生产者。
+互斥锁保护共享缓冲区，保证同一时刻只有一个线程访问临界资源，
+从而避免多个生产者或消费者同时修改 \texttt{in}、\texttt{out} 和 \texttt{count} 导致的数据竞争。
+
+\subsection{同步与互斥流程}
+
+生产者和消费者线程的 \texttt{P/V} 操作顺序如下：
+生产者依次执行 \texttt{P(s1)}、\texttt{P(mutex)}，写入缓冲区后执行
+\texttt{V(mutex)}、\texttt{V(s2)}；
+消费者依次执行 \texttt{P(s2)}、\texttt{P(mutex)}，取出产品后执行
+\texttt{V(mutex)}、\texttt{V(s1)}。
+注意两个线程都遵循"先同步信号量、后互斥信号量"的顺序：
+若先执行 \texttt{P(mutex)} 再等待同步信号量，
+则在阻塞时将一直占用互斥锁，导致对方无法进入临界区，从而产生死锁。
 
 % ==========================
 % 2.3 实验结果
 % ==========================
 \section{实验结果}
 
-% 在此插入运行结果、截图和结果分析。
+程序设置仓库容量 $k=5$、生产总量 10，运行结果如图~\ref{fig:result-producer-consumer} 所示。
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/image4.png}
+    \caption{进程同步与互斥程序运行结果}
+    \label{fig:result-producer-consumer}
+\end{figure}
+
+从输出可以观察到完整的阻塞与唤醒过程：
+
+\begin{enumerate}
+    \item \textbf{空仓阻塞}：消费者线程先于生产者启动，
+          仓库为空且生产者尚未完成时，消费者输出
+          "(阻塞)消费者：仓库为空，等待产品。"并进入等待状态。
+    \item \textbf{首次唤醒}：生产者启动并生产产品 1 后，
+          通过条件变量通知消费者，消费者被唤醒并消费产品 1，库存由 $1/5$ 变为 $0/5$。
+    \item \textbf{满仓阻塞}：生产者连续生产至产品 8，库存达到 $5/5$，
+          此时生产者输出"(阻塞)生产者：仓库已满，等待空位。"并阻塞。
+    \item \textbf{双向唤醒}：消费者取走产品后库存降为 $4/5$，
+          生产者被唤醒并继续生产产品 9；库存再次达到 $5/5$ 时生产者又一次阻塞，
+          直到消费者取出产品 5 后才恢复生产。这体现了 \texttt{notFull} 与
+          \texttt{notEmpty} 两个条件变量配合互斥锁实现的双向同步。
+    \item \textbf{正常结束}：生产者完成 10 件产品后设置结束标志并通知所有消费者；
+          消费者在仓库清空后退出，程序正常结束，未出现死锁或数据不一致。
+\end{enumerate}
+
+上述结果验证了：\texttt{s1}（空位数）和 \texttt{s2}（产品数）分别约束生产者和消费者的
+阻塞条件，\texttt{mutex} 保证了对缓冲区的互斥访问，
+三者共同实现了正确的同步与互斥。
 
 % ==========================
 % 2.4 实现小结
 % ==========================
-\section{实现小结}
+\section{实验小结}
 
-% 在此填写实验过程中遇到的问题、解决方法和心得体会。
+通过本次实验，我掌握了生产者--消费者问题的基本原理，
+并使用 C++ 多线程、互斥锁和条件变量实现了线程间的同步与互斥。
+实验中采用 \texttt{while} 循环而非 \texttt{if} 判断等待条件，
+能够有效防止"虚假唤醒"造成的错误；
+使用 \texttt{lock\_guard} 与 \texttt{unique\_lock} 管理锁的生命周期，
+确保异常情况下锁也能被正确释放。
 
+实验验证了仓库满时生产者阻塞、仓库空时消费者阻塞的现象，
+以及条件变量通知机制如何实现线程的唤醒，
+加深了我对临界区、同步与互斥机制以及线程间通信的理解。
+同时我也认识到，\texttt{P} 操作的顺序至关重要：
+先申请同步信号量再申请互斥锁，是避免死锁的关键设计原则。
 
 % ==========================
 % 2.5 实验代码
 % ==========================
 \section{实验代码}
 
-% 在此插入程序源代码。
+% 程序使用 \texttt{std::mutex} 保护共享缓冲区，
+% 使用两个 \texttt{std::condition\_variable} 分别实现"仓库非满"与"仓库非空"的等待/通知，
+% \texttt{producer()} 与 \texttt{consumer()} 两个线程函数分别对应生产者与消费者。
+% 完整源代码如清单~\ref{lst:producer-consumer} 所示。
+
+\lstinputlisting[
+    language=C++,
+    caption={进程的互斥与同步算法实现},
+    label={lst:producer-consumer}
+]{code/producer_consumer.cpp}

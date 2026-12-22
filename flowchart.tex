@@ -1,0 +1,75 @@
+% ==========================
+% flowchart.tex
+% 流程图 / 甘特图 / 曲线图的宏包与样式配置
+% 由 main.tex 在导言区通过 \input{flowchart} 引入
+% ==========================
+
+% 绘图宏包
+\usepackage{tikz}
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    shapes.geometric,
+    shapes.arrows,
+    calc,
+    fit,
+    backgrounds
+}
+\usepackage{pgfplots}
+
+% pgfplots 全局样式（曲线图 / 柱状图）
+\pgfplotsset{compat=1.18}
+\pgfplotsset{
+    every axis/.append style={
+        font=\small,
+        grid=major,
+        grid style={dashed, gray!35},
+        legend cell align=left,
+        legend style={font=\small, fill=white, fill opacity=0.9}
+    }
+}
+
+% 流程图 / 甘特图常用样式
+\tikzset{
+    % 流程框
+    process/.style={
+        draw=blue!70!black,
+        fill=blue!8,
+        rounded corners=2pt,
+        align=center,
+        minimum height=0.9cm,
+        font=\small
+    },
+    % 判断框
+    decision/.style={
+        draw=orange!80!black,
+        fill=orange!12,
+        diamond,
+        aspect=1.8,
+        align=center,
+        inner sep=1pt,
+        font=\small
+    },
+    % 起止框
+    terminal/.style={
+        draw=green!60!black,
+        fill=green!12,
+        rounded corners=8pt,
+        align=center,
+        minimum height=0.8cm,
+        font=\small
+    },
+    % 流程箭头
+    flow/.style={
+        -{Stealth[length=2mm]},
+        thick,
+        draw=black!70
+    },
+    % 甘特图单元
+    gantt/.style={
+        draw=black!70,
+        minimum height=0.8cm,
+        inner sep=0pt,
+        font=\small
+    }
+}

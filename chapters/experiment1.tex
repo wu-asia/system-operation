@@ -1,24 +1,28 @@
-
 \chapter{实验一 进程调度}
 
 % ==========================
 % 1.1 实验内容
 % ==========================
 \section{实验目的}
-加深对进程调度的理解，熟悉进程调度的不同算法，比较其优劣性。
+
+进程调度是操作系统资源管理的核心功能之一，其目标是在多个竞争 CPU 的进程之间合理分配处理机时间，
+在保证公平性的同时兼顾系统效率。本实验通过编程实现两种典型的调度算法，
+加深对进程调度机制的理解，掌握调度算法的设计与性能评价方法，
+并能够从不同角度比较算法的优劣及适用场景。
+
 \section{实验内容}
 
-假如一个系统中有5个进程，它们的到达时间和服务时间如表1所示，
-各项时间单位相同，忽略I/O及调度和切换开销。
-请分别编程实现抢占式的短作业优先算法（SJF）、
-时间片轮转算法（RR，时间片为1个时间单位），
-计算5个进程各自的完成时间、周转时间、带权周转时间， 
-以及平均周转时间和平均带权周转时间。
+设系统中有 5 个进程，其到达时间与服务时间如表~\ref{tab:process-time} 所示。
+各项时间单位相同，忽略 I/O 操作以及进程调度和上下文切换所带来的开销。
+请分别编程实现抢占式短作业优先算法与时间片轮转算法，
+其中时间片长度取 1 个时间单位。
+对每一种算法，计算 5 个进程各自的完成时间、周转时间与带权周转时间，
+并进一步计算平均周转时间与平均带权周转时间。
 
 % 表1：进程到达和需服务时间
 \begin{table}[htbp]
     \centering
-    \caption{进程到达和需服务时间}
+    \caption{进程到达时间与需服务时间}
     \label{tab:process-time}
     \begin{tabular}{|c|c|c|}
         \hline
@@ -38,120 +42,279 @@
 \end{table}
 
 \section{实验要求}
+
 分别输出两种算法的进程执行序列或调度时间图，
-列出各进程的计算结果，最终结果保留两位小数。
-比较两种算法的优缺点及适用场景。
+列出各进程的计算结果，最终结果保留两位小数；
+在此基础上比较两种算法在平均周转时间、平均带权周转时间、公平性与响应能力等方面的差异，
+并分析各自的优缺点及适用场景。
 
 % ==========================
 % 1.2 算法描述
 % ==========================
 \section{算法描述}
 
-% 在此填写算法原理、设计思路和流程。
-
-本实验采用最短剩余时间优先（SRTF）
-算法和时间片轮转（RR）算法实现进程调度，
-并通过模拟进程的到达、执行和完成过程，
-计算各进程的完成时间、周转时间以及带权周转时间。
+本实验采用最短剩余时间优先（Shortest Remaining Time First, SRTF）算法与时间片轮转
+（Round Robin, RR）算法实现进程调度。两种算法均以"一个时间单位"为最小模拟步长，
+通过模拟进程的到达、执行与完成过程，统计各进程的完成时间、周转时间与带权周转时间。
 
 \subsection{最短剩余时间优先算法（SRTF）}
 
-最短剩余时间优先算法是抢占式短作业优先调度算法。
-每当有新进程到达或当前进程执行完成时，
-调度程序都会重新检查就绪队列，从所有已经到达且尚未完成的进程中，
-选择剩余服务时间最短的进程投入运行。
+最短剩余时间优先算法是抢占式短作业优先（SJF）调度算法的一种实现形式。
+每当有新进程到达或当前进程执行完成时，调度程序都会重新检查就绪队列，
+从所有已经到达且尚未完成的进程中，选择剩余服务时间最短的进程投入运行。
+若新到达进程的剩余服务时间小于当前运行进程的剩余服务时间，则当前进程被抢占，
+新进程获得 CPU 使用权；反之，当前进程继续执行。
+本实验约定：当多个进程的剩余服务时间相同时，优先选择到达时间较早者。
 
-如果新到达进程的剩余服务时间小于当前运行进程的剩余服务时间，
-则当前进程被抢占，新进程获得 CPU 使用权。
-本实验以进程到达时间较早者作为剩余服务时间相同时的优先选择依据。
-
-算法执行过程中，每次模拟一个时间单位，并更新当前进程的剩余服务时间。当进程剩余服务时间变为零时，记录其完成时间，并重新进行调度。
+算法执行过程中，每次模拟一个时间单位并更新当前进程的剩余服务时间。
+当剩余服务时间降为零时，记录该进程的完成时间并重新调度。
 
 \subsection{时间片轮转算法（RR）}
 
-时间片轮转算法是一种面向分时系统的调度算法。
-系统按照进程到达顺序将就绪进程组织成先进先出队列，
+时间片轮转算法是一种面向分时系统的调度算法，兼顾公平性与响应速度。
+系统按照进程到达顺序将就绪进程组织成先进先出（FIFO）队列，
 并为每个进程分配固定长度的时间片。
-
-当进程获得 CPU 后，最多连续执行一个时间片。
-如果在时间片结束时进程尚未完成，则将其放回就绪队列末尾，
-等待下一次调度；如果进程已经完成，则记录完成时间，并将其从系统中移除。
+进程获得 CPU 后最多连续执行一个时间片：
+若时间片结束时进程尚未完成，则将其放回就绪队列末尾等待下一次调度；
+若进程已完成，则记录其完成时间并将其从系统中移除。
 
 本实验设置时间片长度为 1 个时间单位。
-每次时间片结束时，先将新到达的进程加入就绪队列，
-再将尚未完成的当前进程放入队尾，
-以保证调度过程符合先进先出的队列规则。
+每个时间片结束时，先将在该时间片内新到达的进程加入就绪队列，
+再将尚未完成的当前进程放入队尾，以保证调度过程严格遵循先进先出的队列规则。
 
 \subsection{性能指标计算}
 
-为了比较两种调度算法的性能，本实验采用以下指标：
+为客观比较两种调度算法的性能，本实验采用以下五项指标：
 
 \begin{enumerate}
-    \item 完成时间：进程执行结束时的系统时间。
-    \item 周转时间：从进程到达系统到执行完成所经历的总时间。
-    \[
-    T = T_c - T_a
-    \]
-    \item 带权周转时间：进程周转时间与服务时间的比值。
-    \[
-    W = \frac{T}{S}
-    \]
-    \item 平均周转时间：所有进程周转时间的算术平均值。
-    \[
-    \overline{T} = \frac{1}{n}\sum_{i=1}^{n}T_i
-    \]
-    \item 平均带权周转时间：所有进程带权周转时间的算术平均值。
-    \[
-    \overline{W} = \frac{1}{n}\sum_{i=1}^{n}W_i
-    \]
+    \item \textbf{完成时间}：进程执行结束时的系统时刻，记为 $T_c$。
+    \item \textbf{周转时间}：从进程到达系统到执行完成所经历的总时间，即
+    \begin{equation}
+        T = T_c - T_a
+    \end{equation}
+    \item \textbf{带权周转时间}：周转时间与服务时间的比值，反映进程相对等待程度，即
+    \begin{equation}
+        W = \frac{T}{S}
+    \end{equation}
+    \item \textbf{平均周转时间}：所有进程周转时间的算术平均值，即
+    \begin{equation}
+        \overline{T} = \frac{1}{n}\sum_{i=1}^{n}T_i
+    \end{equation}
+    \item \textbf{平均带权周转时间}：所有进程带权周转时间的算术平均值，即
+    \begin{equation}
+        \overline{W} = \frac{1}{n}\sum_{i=1}^{n}W_i
+    \end{equation}
 \end{enumerate}
 
 其中，$T_c$ 表示完成时间，$T_a$ 表示到达时间，$S$ 表示服务时间，$n$ 表示进程总数。
+平均周转时间反映系统的整体吞吐性能，平均带权周转时间则更关注短进程的相对等待体验。
 
 % ==========================
 % 1.3 实验结果
 % ==========================
-
 \section{实验结果}
 
-% 在此插入运行结果、截图和结果分析。
+\subsection{调度时间图}
+
+根据两种算法的调度规则，可得到各进程在 CPU 上的执行序列。
+图~\ref{fig:gantt-srtf} 与图~\ref{fig:gantt-rr} 分别给出 SRTF 与 RR 算法的甘特图
+（Gantt Chart），其中横轴为系统时间，色块内的字母表示当前运行的进程。
 
 \begin{figure}[H]
     \centering
+    \begin{tikzpicture}[x=0.72cm]
+        % 背景竖线
+        \foreach \t in {0,1,...,20}{
+            \draw[gray!20] (\t,-0.15) -- (\t,1.0);
+        }
+        % 甘特条
+        \draw[fill=blue!30]  (0,0)  rectangle node{A} (3,0.8);
+        \draw[fill=orange!35](3,0)  rectangle node{B} (4,0.8);
+        \draw[fill=green!30] (4,0)  rectangle node{C} (8,0.8);
+        \draw[fill=purple!25](8,0)  rectangle node{E} (10,0.8);
+        \draw[fill=orange!35](10,0) rectangle node{B} (15,0.8);
+        \draw[fill=red!25]   (15,0) rectangle node{D} (20,0.8);
+        % 时间轴
+        \draw[-{Stealth[length=2mm]}] (0,-0.15) -- (20.5,-0.15);
+        \foreach \t in {0,3,4,8,10,15,20}{
+            \draw (\t,-0.15) -- (\t,-0.28) node[below, font=\footnotesize]{\t};
+        }
+    \end{tikzpicture}
+    \caption{SRTF 算法调度甘特图}
+    \label{fig:gantt-srtf}
+\end{figure}
 
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[x=0.72cm]
+        \foreach \t in {0,1,...,20}{
+            \draw[gray!20] (\t,-0.15) -- (\t,1.0);
+        }
+        \def\ganttbar#1#2#3#4{
+            \draw[fill=#4] (#2,0) rectangle node[font=\footnotesize]{#1} (#3,0.8);
+        }
+        \ganttbar{A}{0}{2}{blue!30}
+        \ganttbar{B}{2}{3}{orange!35}
+        \ganttbar{A}{3}{4}{blue!30}
+        \ganttbar{B}{4}{5}{orange!35}
+        \ganttbar{C}{5}{6}{green!30}
+        \ganttbar{B}{6}{7}{orange!35}
+        \ganttbar{D}{7}{8}{red!25}
+        \ganttbar{C}{8}{9}{green!30}
+        \ganttbar{B}{9}{10}{orange!35}
+        \ganttbar{E}{10}{11}{purple!25}
+        \ganttbar{D}{11}{12}{red!25}
+        \ganttbar{C}{12}{13}{green!30}
+        \ganttbar{B}{13}{14}{orange!35}
+        \ganttbar{E}{14}{15}{purple!25}
+        \ganttbar{D}{15}{16}{red!25}
+        \ganttbar{C}{16}{17}{green!30}
+        \ganttbar{B}{17}{18}{orange!35}
+        \ganttbar{D}{18}{20}{red!25}
+        \draw[-{Stealth[length=2mm]}] (0,-0.15) -- (20.5,-0.15);
+        \foreach \t in {0,2,3,4,...,20}{
+            \draw (\t,-0.15) -- (\t,-0.28) node[below, font=\footnotesize]{\t};
+        }
+    \end{tikzpicture}
+    \caption{RR 算法调度甘特图（时间片 $=1$）}
+    \label{fig:gantt-rr}
+\end{figure}
+
+由甘特图可以直观看出：SRTF 算法倾向于让短进程尽早完成，
+进程 E 仅用 2 个时间单位的服务时间，在时刻 10 即执行完毕；
+而 RR 算法让各进程轮流使用 CPU，进程 A、B、C 等被多次切换，
+体现了较好的公平性，但相应地延长了平均周转时间。
+
+\subsection{统计结果}
+
+程序实际运行输出如图~\ref{fig:result-process-scheduling} 所示。
+将两种算法的统计数据整理为表~\ref{tab:srtf-result} 与表~\ref{tab:rr-result}。
+
+\begin{figure}[H]
+    \centering
     \includegraphics[width=0.45\textwidth,height=5cm]{images/image2.png}
     \hfill
     \includegraphics[width=0.45\textwidth,height=5cm]{images/image3.png}
-
-    \caption{实验结果对比}
-    \label{fig:result}
+    \caption{进程调度程序运行结果（左：SRTF，右：RR）}
+    \label{fig:result-process-scheduling}
 \end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{SRTF 算法调度结果}
+    \label{tab:srtf-result}
+    \begin{tabular}{cccccc}
+        \toprule
+        进程 & 到达时间 & 服务时间 & 完成时间 & 周转时间 & 带权周转时间 \\
+        \midrule
+        A & 0 & 3 & 3  & 3  & 1.00 \\
+        B & 2 & 6 & 15 & 13 & 2.17 \\
+        C & 4 & 4 & 8  & 4  & 1.00 \\
+        D & 6 & 5 & 20 & 14 & 2.80 \\
+        E & 8 & 2 & 10 & 2  & 1.00 \\
+        \midrule
+        \multicolumn{4}{r}{平均周转时间} & \multicolumn{2}{c}{7.20} \\
+        \multicolumn{4}{r}{平均带权周转时间} & \multicolumn{2}{c}{1.59} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{RR 算法调度结果（时间片 $=1$）}
+    \label{tab:rr-result}
+    \begin{tabular}{cccccc}
+        \toprule
+        进程 & 到达时间 & 服务时间 & 完成时间 & 周转时间 & 带权周转时间 \\
+        \midrule
+        A & 0 & 3 & 4  & 4  & 1.33 \\
+        B & 2 & 6 & 18 & 16 & 2.67 \\
+        C & 4 & 4 & 17 & 13 & 3.25 \\
+        D & 6 & 5 & 20 & 14 & 2.80 \\
+        E & 8 & 2 & 15 & 7  & 3.50 \\
+        \midrule
+        \multicolumn{4}{r}{平均周转时间} & \multicolumn{2}{c}{10.80} \\
+        \multicolumn{4}{r}{平均带权周转时间} & \multicolumn{2}{c}{2.71} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{结果对比与分析}
+
+将两种算法的平均指标绘制成柱状图，如图~\ref{fig:scheduling-compare} 所示。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            bar width=18pt,
+            width=9cm,
+            height=5.2cm,
+            symbolic x coords={平均周转时间,平均带权周转时间},
+            xtick=data,
+            ymin=0, ymax=12,
+            ylabel={数值},
+            nodes near coords,
+            nodes near coords align={vertical},
+            legend pos=north west,
+            enlarge x limits=0.4
+        ]
+        \addplot[fill=blue!55] coordinates {(平均周转时间,7.20) (平均带权周转时间,1.59)};
+        \addplot[fill=orange!70] coordinates {(平均周转时间,10.80) (平均带权周转时间,2.71)};
+        \legend{SRTF, RR}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{两种调度算法平均性能对比}
+    \label{fig:scheduling-compare}
+\end{figure}
+
+从表~\ref{tab:srtf-result}、表~\ref{tab:rr-result} 与图~\ref{fig:scheduling-compare} 可以看出：
+
+\begin{enumerate}
+    \item SRTF 的平均周转时间为 7.20，平均带权周转时间为 1.59；
+          RR 的两项指标分别为 10.80 与 2.71。
+          SRTF 在两项指标上均明显优于 RR，这是由于它总是优先运行剩余时间最短的进程，
+          有效减少了短进程的等待时间。
+    \item 就单个进程而言，短进程 E（服务时间 2）在 SRTF 下的周转时间仅为 2，
+          而在 RR 下为 7；这说明抢占式短作业优先策略对短进程更为友好。
+    \item 长进程 B（服务时间 6）在 SRTF 下周转时间为 13，而 RR 下为 16。
+          两种算法下长进程均需等待较长时间，但 SRTF 在本次实验中未出现严重的"饥饿"现象；
+          若在短进程持续到达的场景下，SRTF 仍可能导致长进程长期得不到服务。
+    \item RR 算法让每个进程按时间片轮流执行，各进程的带权周转时间分布相对均衡，
+          具有较好的公平性和响应能力，更适合对交互响应时间敏感的分时系统；
+          其代价是频繁切换带来的额外开销以及较高的平均周转时间。
+\end{enumerate}
 
 % ==========================
 % 1.4 实现小结
 % ==========================
 \section{实现小结}
 
-% 在此填写实验过程中遇到的问题、解决方法和心得体会。
-
-通过本次实验，掌握了最短剩余时间优先（SRTF）
-算法和时间片轮转（RR）算法的基本原理及实现方法，
-并使用 C++ 模拟了进程调度过程。
+通过本次实验，我掌握了最短剩余时间优先（SRTF）算法与时间片轮转（RR）算法的基本原理和实现方法，
+并使用 C++ 模拟了进程从到达、执行到完成的完整调度过程。
+实验过程中，将两个算法作用于相互独立的数据副本，避免了统计量被前一次实验的结果污染；
+在 RR 算法中，通过"先加入新到达进程、再将当前进程放回队尾"的顺序，
+保证了同一时刻到达的进程按先来先服务的次序入队，符合算法的设计要求。
 
 实验结果表明，SRTF 算法在本次实验中具有更低的平均周转时间和平均带权周转时间，
-但可能导致长进程等待时间过长；
-RR 算法则具有较好的公平性和响应能力，但周转时间相对较长。
-
+有利于缩短短进程的响应时间，但可能导致长进程等待时间过长；
+RR 算法则具有较好的公平性和响应能力，但平均周转时间相对较长。
 通过本次实验，我进一步理解了不同进程调度算法的特点及适用场景，
-加深了对操作系统进程调度机制的认识。
+加深了对操作系统处理机调度机制的认识。
 
 % ==========================
 % 1.5 实验代码
 % ==========================
 \section{实验代码}
-% 在此插入程序源代码。
 
-% 插入 C++ 源代码
+本实验的核心数据结构包括记录进程属性的 \texttt{Process} 结构体，
+以及记录调度区间的 \texttt{ScheduleItem} 结构体。
+其中 \texttt{SRTF()} 与 \texttt{RR()} 两个函数分别实现两种调度算法，
+输出部分由 \texttt{printGanttChart()} 与 \texttt{printResults()} 完成，
+分别负责绘制调度时间图与输出统计结果。
+完整源代码如清单~\ref{lst:process-scheduling} 所示。
+
 \lstinputlisting[
     language=C++,
     caption={进程调度算法实现},
