@@ -1,0 +1,28 @@
+<Slide style={{ width: 1280, height: 720, background: '#0A2447', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative', overflow: 'hidden' }}>
+    <Box style={{ position: 'absolute', right: -40, top: -40, width: 620, height: 620, opacity: 0.5 }}>
+        <svg width={620} height={620} viewBox='0 0 620 620'>
+            <g stroke='#2E7CE6' strokeOpacity='0.4' strokeWidth='1.5' fill='none'>
+                <circle cx='330' cy='300' r='240' /><circle cx='330' cy='300' r='180' />
+                <circle cx='330' cy='300' r='120' /><circle cx='330' cy='300' r='60' />
+                <path d='M330 60 L330 540 M90 300 L570 300' />
+            </g>
+            <g fill='#5B9BE8'>
+                <circle cx='330' cy='60' r='6' /><circle cx='570' cy='300' r='6' />
+                <circle cx='330' cy='540' r='6' /><circle cx='90' cy='300' r='6' />
+            </g>
+            <circle cx='330' cy='300' r='10' fill='#FFFFFF' />
+        </svg>
+    </Box>
+    <Box style={{ position: 'relative', zIndex: 2, paddingLeft: 100, paddingTop: 200 }}>
+        <Text style={{ fontSize: 150, color: '#2E7CE6', fontWeight: 'bold', lineHeight: 1, opacity: 0.9 }}>03</Text>
+        <Box style={{ width: 92, height: 4, background: '#2E7CE6', marginTop: 10, marginBottom: 26 }} />
+        <Text style={{ fontSize: 50, color: '#FFFFFF', fontWeight: 'bold' }}>实验三 · 存储管理</Text>
+        <Text style={{ fontSize: 22, color: '#BFD6F2', marginTop: 18 }}>请求页式存储管理与七种页面置换算法</Text>
+        <Box style={{ flexDirection: 'row', gap: 14, marginTop: 34 }}>
+            <Box style={{ background: '#14447E', borderRadius: 6, padding: '10px 18px' }}><Text style={{ fontSize: 17, color: '#DCE9F8' }}>请求分页</Text></Box>
+            <Box style={{ background: '#14447E', borderRadius: 6, padding: '10px 18px' }}><Text style={{ fontSize: 17, color: '#DCE9F8' }}>命中率分析</Text></Box>
+            <Box style={{ background: '#14447E', borderRadius: 6, padding: '10px 18px' }}><Text style={{ fontSize: 17, color: '#DCE9F8' }}>磁盘 I/O 开销</Text></Box>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 40, fontSize: 15, color: '#6E97C8' }}>实验三 / 03</Text>
+</Slide>

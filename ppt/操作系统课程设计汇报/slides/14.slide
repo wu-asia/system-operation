@@ -1,0 +1,53 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', left: 60, top: 44, width: 1160 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <FAIcon name='question-circle' style={{ fill: '#2E7CE6', width: 20, height: 20 }} />
+            <Text style={{ fontSize: 17, color: '#2E7CE6' }}>内存容量如何影响命中率？哪种算法始终最优？</Text>
+        </Box>
+        <Text style={{ fontSize: 32, color: '#14447E', fontWeight: 'bold', marginTop: 8 }}>命中率随物理块数的变化</Text>
+        <Box style={{ width: 64, height: 3, background: '#2E7CE6', marginTop: 10 }} />
+    </Box>
+    {/* 折线图 */}
+    <Box style={{ position: 'absolute', left: 60, top: 152, width: 820, height: 470, background: '#F7FAFE', borderRadius: 10, padding: 10 }}>
+        <Chart
+            style={{ width: '100%', height: 448 }}
+            chartType='lineChart'
+            title='七种算法命中率（%）随物理块数变化'
+            titleColor='#14447E'
+            colors={['#0A2447', '#D9534F', '#2E7CE6', '#1F8A5A', '#8E6FC7', '#00A3B4', '#E07B39']}
+            background='#F7FAFE'
+            showLegend={true}
+            showDataLabels={false}
+            legendColor='#4A5568'
+            axisColor='#5B6B80'
+            data={[
+                ['物理块', 'OPT', 'FIFO', 'LRU', 'LFU', 'NRU', 'CLOCK', '改进CLOCK'],
+                ['4', 30.25, 12.5, 12.5, 9, 10.75, 12.5, 11.5],
+                ['8', 48, 20.75, 20.75, 18.75, 19.25, 21, 21],
+                ['12', 59.75, 29.25, 29.25, 29.5, 29.25, 29.5, 27.5],
+                ['16', 68.25, 39.25, 39.75, 37.75, 38.25, 39.5, 39.5],
+                ['20', 75, 48.25, 49.5, 51.5, 46, 49.5, 48.5],
+                ['24', 79.5, 62.25, 60.25, 59.5, 55.75, 59.5, 60],
+                ['28', 83.5, 68.75, 71, 68.5, 68.5, 69, 68],
+                ['32', 86.5, 79.5, 78.25, 75.5, 76.75, 78, 79.25],
+                ['36', 89.25, 86.25, 85.75, 85.5, 86, 86.5, 85.5],
+                ['40', 90, 90, 90, 90, 90, 90, 90],
+            ]}
+        />
+    </Box>
+    {/* 右侧洞察 */}
+    <Box style={{ position: 'absolute', left: 904, top: 152, width: 316, height: 470, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ background: '#0A2447', borderRadius: 10, padding: 20, height: 150 }}>
+            <Text style={{ fontSize: 14, color: '#8FB6E8' }}>关键数据</Text>
+            <Text style={{ fontSize: 46, color: '#FFFFFF', fontWeight: 'bold' }}>90.00%</Text>
+            <Text style={{ fontSize: 14, color: '#BFD6F2', marginTop: 4 }}>40 块时七种算法命中率一致</Text>
+        </Box>
+        <Box style={{ background: '#F7FAFE', borderRadius: 10, padding: 18, height: 306 }}>
+            <Text style={{ fontSize: 18, color: '#14447E', fontWeight: 'bold', marginBottom: 10 }}>洞察</Text>
+            <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.65 }}>1. 命中率随物理块数增加而上升，但收益递减；40 块可容纳全部页面，仅剩 40 次冷启动缺页。</Text>
+            <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.65, marginTop: 10 }}>2. OPT 始终最高，4 块时达 30.25%，其余仅 9%~12.5%。</Text>
+            <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.65, marginTop: 10 }}>3. 20 块时 LFU（51.50%）略高于 LRU 与 CLOCK（49.50%）。</Text>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 22, fontSize: 14, color: '#5B6B80' }}>14</Text>
+</Slide>

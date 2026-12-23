@@ -1,0 +1,63 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative' }}>
+    {/* 页眉 */}
+    <Box style={{ position: 'absolute', left: 60, top: 48, width: 1160 }}>
+        <Text style={{ fontSize: 34, color: '#14447E', fontWeight: 'bold' }}>项目概述</Text>
+        <Box style={{ width: 64, height: 3, background: '#2E7CE6', marginTop: 12 }} />
+        <Text style={{ fontSize: 17, color: '#5B6B80', marginTop: 12 }}>以 C++ 程序模拟操作系统三大核心机制，从算法实现到数据验证形成完整闭环</Text>
+    </Box>
+    {/* 顶部三个概览卡 */}
+    <Box style={{ position: 'absolute', left: 60, top: 176, width: 1160, flexDirection: 'row', gap: 20 }}>
+        <Box style={{ flex: 1, background: '#E8F0FA', borderRadius: 10, padding: 22, height: 168 }}>
+            <FAIcon name='cog' style={{ fill: '#2E7CE6', width: 28, height: 28 }} />
+            <Text style={{ fontSize: 21, color: '#14447E', fontWeight: 'bold', marginTop: 12 }}>处理机调度</Text>
+            <Text style={{ fontSize: 15, color: '#5B6B80', marginTop: 8, lineHeight: 1.5 }}>模拟进程竞争 CPU，比较 SRTF 与 RR 的周转性能与公平性</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#E8F0FA', borderRadius: 10, padding: 22, height: 168 }}>
+            <FAIcon name='lock' style={{ fill: '#2E7CE6', width: 28, height: 28 }} />
+            <Text style={{ fontSize: 21, color: '#14447E', fontWeight: 'bold', marginTop: 12 }}>同步与互斥</Text>
+            <Text style={{ fontSize: 15, color: '#5B6B80', marginTop: 8, lineHeight: 1.5 }}>用信号量与条件变量解决生产者—消费者协作问题</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#E8F0FA', borderRadius: 10, padding: 22, height: 168 }}>
+            <FAIcon name='server' style={{ fill: '#2E7CE6', width: 28, height: 28 }} />
+            <Text style={{ fontSize: 21, color: '#14447E', fontWeight: 'bold', marginTop: 12 }}>虚拟存储</Text>
+            <Text style={{ fontSize: 15, color: '#5B6B80', marginTop: 8, lineHeight: 1.5 }}>实现七种页面置换算法，评价命中率与磁盘 I/O 开销</Text>
+        </Box>
+    </Box>
+    {/* 关系图 */}
+    <Box style={{ position: 'absolute', left: 60, top: 362, width: 1160, background: '#F7FAFE', borderRadius: 10, padding: 24, height: 224 }}>
+        <Text style={{ fontSize: 19, color: '#14447E', fontWeight: 'bold', marginBottom: 6 }}>三项实验的内在联系</Text>
+        <Box style={{ width: '100%', alignItems: 'center', marginTop: 12 }}>
+            <svg width={1080} height={150} viewBox='0 0 1080 150'>
+                <g fontFamily='Microsoft YaHei'>
+                    <rect x='20' y='40' width='250' height='72' rx='10' fill='#14447E' />
+                    <text x='145' y='72' fill='#FFFFFF' fontSize='19' textAnchor='middle' fontWeight='bold'>实验一 · 进程调度</text>
+                    <text x='145' y='96' fill='#BFD6F2' fontSize='14' textAnchor='middle'>CPU 资源如何分配</text>
+
+                    <rect x='415' y='40' width='250' height='72' rx='10' fill='#14447E' />
+                    <text x='540' y='72' fill='#FFFFFF' fontSize='19' textAnchor='middle' fontWeight='bold'>实验二 · 同步互斥</text>
+                    <text x='540' y='96' fill='#BFD6F2' fontSize='14' textAnchor='middle'>共享资源如何协作</text>
+
+                    <rect x='810' y='40' width='250' height='72' rx='10' fill='#14447E' />
+                    <text x='935' y='72' fill='#FFFFFF' fontSize='19' textAnchor='middle' fontWeight='bold'>实验三 · 存储管理</text>
+                    <text x='935' y='96' fill='#BFD6F2' fontSize='14' textAnchor='middle'>内存资源如何置换</text>
+
+                    <g stroke='#2E7CE6' strokeWidth='2.5' fill='none' markerEnd='url(#arrow)'>
+                        <path d='M270 76 L410 76' />
+                        <path d='M665 76 L805 76' />
+                    </g>
+                    <defs>
+                        <marker id='arrow' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'>
+                            <polygon points='0 0, 10 5, 0 10' fill='#2E7CE6' />
+                        </marker>
+                    </defs>
+                    <text x='540' y='145' fill='#5B6B80' fontSize='14' textAnchor='middle'>资源管理的三条主线：处理机 → 并发协作 → 内存</text>
+                </g>
+            </svg>
+        </Box>
+    </Box>
+    <Box style={{ position: 'absolute', left: 60, bottom: 30, flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+        <FAIcon name='info-circle' style={{ fill: '#2E7CE6', width: 18, height: 18 }} />
+        <Text style={{ fontSize: 15, color: '#5B6B80' }}>所有实验均以固定随机种子生成统一数据，保证不同算法在同一输入下可比</Text>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 30, fontSize: 14, color: '#5B6B80' }}>03</Text>
+</Slide>

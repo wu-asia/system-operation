@@ -1,0 +1,43 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative', overflow: 'hidden' }}>
+    {/* 左侧深蓝栏 */}
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 400, height: 720, background: '#0A2447', padding: 60 }}>
+        <Box style={{ width: 52, height: 4, background: '#2E7CE6', marginBottom: 34 }} />
+        <Text style={{ fontSize: 42, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.2 }}>汇报目录</Text>
+        <Text style={{ fontSize: 18, color: '#8FB6E8', marginTop: 16, letterSpacing: 2 }}>CONTENTS</Text>
+        <Box style={{ marginTop: 90 }}>
+            <Text style={{ fontSize: 17, color: '#BFD6F2', lineHeight: 1.9 }}>本报告围绕操作系统课程设计的三项核心实验展开：处理机调度、进程同步互斥与虚拟存储管理。每项实验均包含算法原理、实现方法、实验结果与对比分析。</Text>
+        </Box>
+        <Box style={{ position: 'absolute', left: 60, bottom: 54 }}>
+            <Text style={{ fontSize: 14, color: '#6E97C8' }}>操作系统 · 课程设计</Text>
+        </Box>
+    </Box>
+    {/* 右侧导航 */}
+    <Box style={{ position: 'absolute', left: 400, top: 0, width: 880, height: 720, paddingLeft: 70, paddingRight: 70, paddingTop: 96, paddingBottom: 70, justifyContent: 'center', gap: 30 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 26, background: '#F4F8FD', borderRadius: 12, padding: 26, borderLeft: '5px solid #2E7CE6' }}>
+            <Text style={{ fontSize: 46, color: '#2E7CE6', fontWeight: 'bold', width: 78 }}>01</Text>
+            <Box>
+                <Text style={{ fontSize: 26, color: '#14447E', fontWeight: 'bold' }}>实验一 · 进程调度</Text>
+                <Text style={{ fontSize: 17, color: '#5B6B80', marginTop: 8 }}>SRTF 与 RR 算法的实现与性能对比</Text>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 26, background: '#F4F8FD', borderRadius: 12, padding: 26, borderLeft: '5px solid #2E7CE6' }}>
+            <Text style={{ fontSize: 46, color: '#2E7CE6', fontWeight: 'bold', width: 78 }}>02</Text>
+            <Box>
+                <Text style={{ fontSize: 26, color: '#14447E', fontWeight: 'bold' }}>实验二 · 进程同步与互斥</Text>
+                <Text style={{ fontSize: 17, color: '#5B6B80', marginTop: 8 }}>生产者—消费者问题的信号量解法</Text>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 26, background: '#F4F8FD', borderRadius: 12, padding: 26, borderLeft: '5px solid #2E7CE6' }}>
+            <Text style={{ fontSize: 46, color: '#2E7CE6', fontWeight: 'bold', width: 78 }}>03</Text>
+            <Box>
+                <Text style={{ fontSize: 26, color: '#14447E', fontWeight: 'bold' }}>实验三 · 存储管理</Text>
+                <Text style={{ fontSize: 17, color: '#5B6B80', marginTop: 8 }}>七种页面置换算法的模拟与评价</Text>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 20, marginTop: 22, paddingLeft: 26 }}>
+            <FAIcon name='arrow-right' style={{ fill: '#2E7CE6', width: 22, height: 22 }} />
+            <Text style={{ fontSize: 18, color: '#14447E' }}>从算法原理到实测数据，完整呈现三个实验的设计思路与结论</Text>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 36, fontSize: 14, color: '#5B6B80' }}>02</Text>
+</Slide>

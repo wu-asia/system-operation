@@ -1,0 +1,49 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', left: 60, top: 44, width: 1160 }}>
+        <Text style={{ fontSize: 34, color: '#14447E', fontWeight: 'bold' }}>实验设置与算法体系</Text>
+        <Box style={{ width: 64, height: 3, background: '#2E7CE6', marginTop: 10 }} />
+        <Text style={{ fontSize: 16, color: '#5B6B80', marginTop: 10 }}>400 条指令 → 40 页访问流，固定种子 2026，物理块数 4~40，共 259 组统计</Text>
+    </Box>
+    {/* 顶部设置条 */}
+    <Box style={{ position: 'absolute', left: 60, top: 138, width: 1160, flexDirection: 'row', gap: 16 }}>
+        <Box style={{ flex: 1, background: '#E8F0FA', borderRadius: 8, padding: '14px 18px' }}><Text style={{ fontSize: 16, color: '#14447E' }}>页面大小 <span style={{ fontWeight: 'bold' }}>1 KB</span></Text></Box>
+        <Box style={{ flex: 1, background: '#E8F0FA', borderRadius: 8, padding: '14px 18px' }}><Text style={{ fontSize: 16, color: '#14447E' }}>内存容量 <span style={{ fontWeight: 'bold' }}>4~40 页</span></Text></Box>
+        <Box style={{ flex: 1, background: '#E8F0FA', borderRadius: 8, padding: '14px 18px' }}><Text style={{ fontSize: 16, color: '#14447E' }}>外存容量 <span style={{ fontWeight: 'bold' }}>40 KB</span></Text></Box>
+        <Box style={{ flex: 1, background: '#E8F0FA', borderRadius: 8, padding: '14px 18px' }}><Text style={{ fontSize: 16, color: '#14447E' }}>访问流长度 <span style={{ fontWeight: 'bold' }}>400</span></Text></Box>
+    </Box>
+    {/* 七种算法矩阵 */}
+    <Box style={{ position: 'absolute', left: 60, top: 222, width: 1160, height: 400, background: '#F7FAFE', borderRadius: 10, padding: 20 }}>
+        <Text style={{ fontSize: 19, color: '#14447E', fontWeight: 'bold', marginBottom: 14 }}>七种置换算法与设计权衡</Text>
+        <Box style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
+            <Box style={{ width: 356, background: '#FFFFFF', borderRadius: 8, border: '1px solid #D6E4F5', padding: 14, height: 148 }}>
+                <Text style={{ fontSize: 18, color: '#2E7CE6', fontWeight: 'bold' }}>OPT · 最佳置换</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>淘汰未来最长时间不访问的页，命中率理论最优；需预知未来，作为性能基准。</Text>
+            </Box>
+            <Box style={{ width: 356, background: '#FFFFFF', borderRadius: 8, border: '1px solid #D6E4F5', padding: 14, height: 148 }}>
+                <Text style={{ fontSize: 18, color: '#2E7CE6', fontWeight: 'bold' }}>FIFO · 先进先出</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>淘汰最早进入的页，实现简单，但未考虑局部性，可能出现 Belady 异常。</Text>
+            </Box>
+            <Box style={{ width: 356, background: '#FFFFFF', borderRadius: 8, border: '1px solid #D6E4F5', padding: 14, height: 148 }}>
+                <Text style={{ fontSize: 18, color: '#2E7CE6', fontWeight: 'bold' }}>LRU · 最近最久未使用</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>基于局部性原理淘汰最久未访问的页，性能接近 OPT，但实现开销较大。</Text>
+            </Box>
+            <Box style={{ width: 356, background: '#FFFFFF', borderRadius: 8, border: '1px solid #D6E4F5', padding: 14, height: 148 }}>
+                <Text style={{ fontSize: 18, color: '#2E7CE6', fontWeight: 'bold' }}>LFU · 最少使用</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>淘汰访问次数最少的页；计数不随时间衰减，历史高频页可能长期驻留。</Text>
+            </Box>
+            <Box style={{ width: 356, background: '#FFFFFF', borderRadius: 8, border: '1px solid #D6E4F5', padding: 14, height: 148 }}>
+                <Text style={{ fontSize: 18, color: '#2E7CE6', fontWeight: 'bold' }}>NRU · 最近未使用</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>按访问位 A 与修改位 M 分四类，优先淘汰 (0,0)；周期性清除访问位。</Text>
+            </Box>
+            <Box style={{ width: 356, background: '#FFFFFF', borderRadius: 8, border: '1px solid #D6E4F5', padding: 14, height: 148 }}>
+                <Text style={{ fontSize: 18, color: '#2E7CE6', fontWeight: 'bold' }}>CLOCK / 改进 CLOCK</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 8, lineHeight: 1.5 }}>循环链表 + 访问位近似 LRU；改进版同时看 (A,M)，减少脏页写回 I/O。</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ position: 'absolute', left: 60, bottom: 18, flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+        <FAIcon name='check-circle' style={{ fill: '#1F8A5A', width: 18, height: 18 }} />
+        <Text style={{ fontSize: 15, color: '#5B6B80' }}>全部 259 组统计均通过「命中次数 + 缺页次数 = 400」一致性校验</Text>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 18, fontSize: 14, color: '#5B6B80' }}>13</Text>
+</Slide>

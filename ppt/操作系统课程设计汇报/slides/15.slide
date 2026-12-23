@@ -1,0 +1,57 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', left: 60, top: 48, width: 1160 }}>
+        <Text style={{ fontSize: 34, color: '#14447E', fontWeight: 'bold' }}>写回开销与 CLOCK 改进</Text>
+        <Box style={{ width: 64, height: 3, background: '#2E7CE6', marginTop: 12 }} />
+        <Text style={{ fontSize: 17, color: '#5B6B80', marginTop: 12 }}>改进 CLOCK 优先淘汰 (0,0) 页，在接近的命中率下降低磁盘 I/O</Text>
+    </Box>
+    {/* 柱状图 */}
+    <Box style={{ position: 'absolute', left: 60, top: 168, width: 700, height: 340, background: '#F7FAFE', borderRadius: 10, padding: 10 }}>
+        <Chart
+            style={{ width: '100%', height: 318 }}
+            chartType='barChart'
+            title='CLOCK 与改进 CLOCK 脏页写回次数'
+            titleColor='#14447E'
+            colors={['#2E7CE6', '#14447E']}
+            background='#F7FAFE'
+            showLegend={true}
+            showDataLabels={false}
+            legendColor='#4A5568'
+            axisColor='#5B6B80'
+            data={[
+                ['物理块', 'CLOCK', '改进CLOCK'],
+                ['4', 183, 181],
+                ['8', 170, 170],
+                ['12', 163, 158],
+                ['16', 149, 142],
+                ['20', 130, 115],
+                ['24', 104, 84],
+                ['28', 80, 65],
+                ['32', 50, 39],
+                ['36', 16, 17],
+                ['40', 0, 0],
+            ]}
+        />
+    </Box>
+    {/* 右侧 KPI + 机制 */}
+    <Box style={{ position: 'absolute', left: 784, top: 168, width: 436, height: 340, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ background: '#0A2447', borderRadius: 10, padding: 22, height: 172 }}>
+            <Text style={{ fontSize: 15, color: '#8FB6E8' }}>24 个物理块时</Text>
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 20, marginTop: 8 }}>
+                <Box><Text style={{ fontSize: 44, color: '#5B6B80', fontWeight: 'bold' }}>104</Text><Text style={{ fontSize: 14, color: '#BFD6F2' }}>CLOCK 写回</Text></Box>
+                <Text style={{ fontSize: 30, color: '#5B9BE8' }}>→</Text>
+                <Box><Text style={{ fontSize: 44, color: '#FFFFFF', fontWeight: 'bold' }}>84</Text><Text style={{ fontSize: 14, color: '#BFD6F2' }}>改进 CLOCK</Text></Box>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#7FD8A8', marginTop: 8 }}>写回减少约 19%，命中率反升至 60.00%</Text>
+        </Box>
+        <Box style={{ background: '#E8F0FA', borderRadius: 10, padding: 20, height: 154 }}>
+            <Text style={{ fontSize: 18, color: '#14447E', fontWeight: 'bold', marginBottom: 8 }}>改进机制</Text>
+            <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>基本 CLOCK 只看访问位 A；改进版多轮扫描按 (0,0)→(0,1)→(1,0)→(1,1) 顺序选择，优先淘汰未访问且未修改的页。</Text>
+        </Box>
+    </Box>
+    {/* 底部结论 */}
+    <Box style={{ position: 'absolute', left: 60, top: 512, width: 1160, height: 116, background: '#EEF4FB', borderRadius: 10, padding: 20 }}>
+        <Text style={{ fontSize: 18, color: '#14447E', fontWeight: 'bold', marginBottom: 8 }}>分析结论</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.6 }}>写回次数随物理块数增加而下降；相同块数下不同算法差异明显（21 块时 FIFO 比 OPT 多 73 次）。评价置换算法不能只看命中率，还须考虑磁盘 I/O 成本——改进 CLOCK 正是这一权衡下的典型设计。</Text>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 26, fontSize: 14, color: '#5B6B80' }}>15</Text>
+</Slide>

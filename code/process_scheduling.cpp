@@ -40,6 +40,7 @@ vector<Process> createProcesses() {
 // 计算进程统计指标
 void calculateResults(vector<Process>& processes) {
     for (auto& p : processes) {
+        // 计算周转时间
         p.turnaroundTime =
             p.completionTime - p.arrivalTime;
 
@@ -50,7 +51,8 @@ void calculateResults(vector<Process>& processes) {
 }
 
 void printGanttChart(const vector<ScheduleItem>& schedule) {
-    cout << "\n进程执行时间图：\n";
+    cout << endl;
+    cout << "进程执行时间图：" << endl;
 
     if (schedule.empty()) {
         return;
@@ -69,7 +71,7 @@ void printGanttChart(const vector<ScheduleItem>& schedule) {
              << item.processName
              << string(rightSpace, ' ');
     }
-    cout << "|\n";
+    cout << "|" << endl;
 
     // 第二行：输出时间刻度
     cout << left << setw(cellWidth + 1)
@@ -80,7 +82,7 @@ void printGanttChart(const vector<ScheduleItem>& schedule) {
              << item.endTime;
     }
 
-    cout << "\n";
+    cout << endl;
 }
 
 // 输出统计结果

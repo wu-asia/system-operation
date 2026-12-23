@@ -1,0 +1,72 @@
+<Slide style={{ width: 1280, height: 720, background: '#0A2447', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative', overflow: 'hidden' }}>
+    {/* 背景节点网络科技示意 */}
+    <Box style={{ position: 'absolute', top: 0, right: 0, width: 760, height: 720, opacity: 0.9 }}>
+        <svg width={760} height={720} viewBox='0 0 760 720'>
+            <defs>
+                <radialGradient id='glow' cx='60%' cy='40%' r='60%'>
+                    <stop offset='0%' stopColor='#2E7CE6' stopOpacity='0.28' />
+                    <stop offset='100%' stopColor='#0A2447' stopOpacity='0' />
+                </radialGradient>
+            </defs>
+            <rect x='0' y='0' width='760' height='720' fill='url(#glow)' />
+            <g stroke='#2E7CE6' strokeOpacity='0.35' strokeWidth='1' fill='none'>
+                <path d='M120 90 L300 180 L470 110 L640 210' />
+                <path d='M90 250 L300 180 L520 300 L700 220' />
+                <path d='M300 180 L340 380 L520 300' />
+                <path d='M340 380 L180 470 L380 600 L620 520 L700 380' />
+                <path d='M520 300 L620 520' />
+                <path d='M180 470 L90 590' />
+                <path d='M470 110 L620 60' />
+            </g>
+            <g fill='#5B9BE8' fillOpacity='0.9'>
+                <circle cx='120' cy='90' r='4' /><circle cx='470' cy='110' r='4' />
+                <circle cx='640' cy='210' r='5' /><circle cx='700' cy='380' r='4' />
+                <circle cx='620' cy='520' r='4' /><circle cx='380' cy='600' r='5' />
+                <circle cx='180' cy='470' r='4' /><circle cx='90' cy='590' r='3' />
+            </g>
+            <g fill='#FFFFFF'>
+                <circle cx='300' cy='180' r='7' /><circle cx='520' cy='300' r='7' />
+                <circle cx='340' cy='380' r='7' />
+            </g>
+            <g stroke='#2E7CE6' strokeOpacity='0.25' strokeWidth='1' fill='none'>
+                <circle cx='300' cy='180' r='22' /><circle cx='520' cy='300' r='22' />
+                <circle cx='340' cy='380' r='22' />
+            </g>
+        </svg>
+    </Box>
+    {/* 顶部细线 */}
+    <Box style={{ position: 'absolute', top: 96, left: 88, width: 78, height: 4, background: '#2E7CE6' }} />
+    {/* 主文字区 */}
+    <Box style={{ position: 'relative', zIndex: 2, paddingLeft: 88, paddingTop: 150, width: 720 }}>
+        <Text style={{ fontSize: 20, color: '#8FB6E8', letterSpacing: 3, marginBottom: 26 }}>信息科学技术学院 · 计算机科学与技术</Text>
+        <Text style={{ fontSize: 62, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.15, letterSpacing: 2 }}>操作系统课程设计</Text>
+        <Text style={{ fontSize: 30, color: '#BFD6F2', marginTop: 14, letterSpacing: 1 }}>三大核心实验 · 原理与实现汇报</Text>
+        <Box style={{ flexDirection: 'row', gap: 18, marginTop: 40 }}>
+            <Box style={{ background: '#14447E', borderRadius: 20, paddingLeft: 20, paddingRight: 20, paddingTop: 8, paddingBottom: 8 }}>
+                <Text style={{ fontSize: 18, color: '#DCE9F8' }}>进程调度</Text>
+            </Box>
+            <Box style={{ background: '#14447E', borderRadius: 20, paddingLeft: 20, paddingRight: 20, paddingTop: 8, paddingBottom: 8 }}>
+                <Text style={{ fontSize: 18, color: '#DCE9F8' }}>同步互斥</Text>
+            </Box>
+            <Box style={{ background: '#14447E', borderRadius: 20, paddingLeft: 20, paddingRight: 20, paddingTop: 8, paddingBottom: 8 }}>
+                <Text style={{ fontSize: 18, color: '#DCE9F8' }}>存储管理</Text>
+            </Box>
+        </Box>
+    </Box>
+    {/* 底部信息条 */}
+    <Box style={{ position: 'absolute', left: 88, bottom: 68, zIndex: 2, flexDirection: 'row', alignItems: 'flex-end', gap: 40 }}>
+        <Box>
+            <Text style={{ fontSize: 15, color: '#7FA3D0' }}>汇报人</Text>
+            <Text style={{ fontSize: 22, color: '#FFFFFF', marginTop: 2 }}>吴亚洲</Text>
+        </Box>
+        <Box>
+            <Text style={{ fontSize: 15, color: '#7FA3D0' }}>学号</Text>
+            <Text style={{ fontSize: 22, color: '#FFFFFF', marginTop: 2 }}>2510801122</Text>
+        </Box>
+        <Box>
+            <Text style={{ fontSize: 15, color: '#7FA3D0' }}>课程</Text>
+            <Text style={{ fontSize: 22, color: '#FFFFFF', marginTop: 2 }}>操作系统</Text>
+        </Box>
+    </Box>
+    <Box style={{ position: 'absolute', left: 88, bottom: 46, width: 1104, height: 1, background: '#2E7CE6', opacity: 0.4 }} />
+</Slide>

@@ -1,0 +1,42 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', left: 60, top: 44, width: 1160 }}>
+        <Text style={{ fontSize: 34, color: '#14447E', fontWeight: 'bold' }}>运行结果分析</Text>
+        <Box style={{ width: 64, height: 3, background: '#2E7CE6', marginTop: 10 }} />
+        <Text style={{ fontSize: 16, color: '#5B6B80', marginTop: 10 }}>仓库容量 k = 5、生产总量 10，完整呈现阻塞与唤醒过程</Text>
+    </Box>
+    {/* 左侧截图 */}
+    <Box style={{ position: 'absolute', left: 60, top: 138, width: 430, height: 470, background: '#F7FAFE', borderRadius: 10, padding: 14 }}>
+        <Text style={{ fontSize: 17, color: '#14447E', fontWeight: 'bold', marginBottom: 8 }}>程序实测输出</Text>
+        <Image src="assets/pc_result.png" style={{ width: 400, height: 410, objectFit: 'contain', background: '#1E1E1E', borderRadius: 4 }} />
+    </Box>
+    {/* 右侧阻塞唤醒时间轴 */}
+    <Box style={{ position: 'absolute', left: 512, top: 138, width: 708, height: 470, background: '#F7FAFE', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 18, color: '#14447E', fontWeight: 'bold', marginBottom: 12 }}>阻塞与唤醒关键事件</Text>
+        <Box style={{ flexDirection: 'column', gap: 10 }}>
+            <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+                <Box style={{ width: 76, background: '#D9534F', borderRadius: 6, padding: '6px 0', alignItems: 'center' }}><Text style={{ fontSize: 14, color: '#FFFFFF' }}>空仓阻塞</Text></Box>
+                <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>消费者先于生产者启动，仓库为空，输出「仓库为空，等待产品」并进入等待。</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+                <Box style={{ width: 76, background: '#2E7CE6', borderRadius: 6, padding: '6px 0', alignItems: 'center' }}><Text style={{ fontSize: 14, color: '#FFFFFF' }}>首次唤醒</Text></Box>
+                <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>生产产品 1 后通知消费者，库存由 1/5 变为 0/5。</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+                <Box style={{ width: 76, background: '#D9534F', borderRadius: 6, padding: '6px 0', alignItems: 'center' }}><Text style={{ fontSize: 14, color: '#FFFFFF' }}>满仓阻塞</Text></Box>
+                <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>连续生产至产品 8，库存达 5/5，生产者输出「仓库已满，等待空位」并阻塞。</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+                <Box style={{ width: 76, background: '#2E7CE6', borderRadius: 6, padding: '6px 0', alignItems: 'center' }}><Text style={{ fontSize: 14, color: '#FFFFFF' }}>双向唤醒</Text></Box>
+                <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>消费者取走产品后库存降为 4/5，生产者被唤醒继续生产，两条件变量配合互斥锁实现双向同步。</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+                <Box style={{ width: 76, background: '#1F8A5A', borderRadius: 6, padding: '6px 0', alignItems: 'center' }}><Text style={{ fontSize: 14, color: '#FFFFFF' }}>正常结束</Text></Box>
+                <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>生产 10 件后设置结束标志并通知所有消费者，仓库清空后程序正常退出，无死锁与数据不一致。</Text>
+            </Box>
+        </Box>
+        <Box style={{ background: '#0A2447', borderRadius: 8, padding: '12px 16px', marginTop: 14 }}>
+            <Text style={{ fontSize: 15, color: '#DCE9F8' }}>验证结论：s1 与 s2 分别约束生产者/消费者的阻塞条件，mutex 保证互斥访问，三者共同实现正确的同步与互斥。</Text>
+        </Box>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 16, fontSize: 14, color: '#5B6B80' }}>11</Text>
+</Slide>

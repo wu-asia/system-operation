@@ -22,7 +22,9 @@ bool finished = false;       // 生产者是否完成生产
 
 // 同步工具
 mutex mtx;
+// 不空
 condition_variable notFull;
+// 不满
 condition_variable notEmpty;
 
 // 生产者线程

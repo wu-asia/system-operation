@@ -1,0 +1,53 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', left: 60, top: 48, width: 1160 }}>
+        <Text style={{ fontSize: 34, color: '#14447E', fontWeight: 'bold' }}>调度性能对比</Text>
+        <Box style={{ width: 64, height: 3, background: '#2E7CE6', marginTop: 12 }} />
+        <Text style={{ fontSize: 17, color: '#5B6B80', marginTop: 12 }}>SRTF 在两项平均指标上均明显优于 RR</Text>
+    </Box>
+    {/* KPI 双卡 */}
+    <Box style={{ position: 'absolute', left: 60, top: 168, width: 1160, flexDirection: 'row', gap: 24 }}>
+        <Box style={{ flex: 1, background: '#E8F0FA', borderRadius: 10, padding: 24, height: 150 }}>
+            <Text style={{ fontSize: 17, color: '#5B6B80' }}>平均周转时间</Text>
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 24, marginTop: 6 }}>
+                <Box><Text style={{ fontSize: 52, color: '#2E7CE6', fontWeight: 'bold' }}>7.20</Text><Text style={{ fontSize: 15, color: '#5B6B80' }}>SRTF</Text></Box>
+                <Box><Text style={{ fontSize: 52, color: '#5B6B80', fontWeight: 'bold' }}>10.80</Text><Text style={{ fontSize: 15, color: '#5B6B80' }}>RR</Text></Box>
+            </Box>
+        </Box>
+        <Box style={{ flex: 1, background: '#E8F0FA', borderRadius: 10, padding: 24, height: 150 }}>
+            <Text style={{ fontSize: 17, color: '#5B6B80' }}>平均带权周转时间</Text>
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 24, marginTop: 6 }}>
+                <Box><Text style={{ fontSize: 52, color: '#2E7CE6', fontWeight: 'bold' }}>1.59</Text><Text style={{ fontSize: 15, color: '#5B6B80' }}>SRTF</Text></Box>
+                <Box><Text style={{ fontSize: 52, color: '#5B6B80', fontWeight: 'bold' }}>2.71</Text><Text style={{ fontSize: 15, color: '#5B6B80' }}>RR</Text></Box>
+            </Box>
+        </Box>
+    </Box>
+    {/* 柱状图 */}
+    <Box style={{ position: 'absolute', left: 60, top: 340, width: 660, height: 300, background: '#F7FAFE', borderRadius: 10, padding: 12 }}>
+        <Chart
+            style={{ width: '100%', height: 274 }}
+            chartType='barChart'
+            title='两种调度算法平均性能对比'
+            titleColor='#14447E'
+            colors={['#2E7CE6', '#14447E']}
+            background='#F7FAFE'
+            showLegend={true}
+            showDataLabels={true}
+            legendColor='#4A5568'
+            axisColor='#5B6B80'
+            dataLabelColor='#1A2230'
+            data={[
+                ['指标', 'SRTF', 'RR'],
+                ['平均周转时间', 7.2, 10.8],
+                ['平均带权周转时间', 1.59, 2.71],
+            ]}
+        />
+    </Box>
+    {/* 结论区 */}
+    <Box style={{ position: 'absolute', left: 744, top: 340, width: 476, height: 300, background: '#0A2447', borderRadius: 10, padding: 26 }}>
+        <Text style={{ fontSize: 21, color: '#FFFFFF', fontWeight: 'bold', marginBottom: 16 }}>结论分析</Text>
+        <Text style={{ fontSize: 16, color: '#DCE9F8', lineHeight: 1.7 }}>• SRTF 优先运行剩余时间最短的进程，有效缩短短进程等待，短进程 E 周转仅 2。</Text>
+        <Text style={{ fontSize: 16, color: '#DCE9F8', lineHeight: 1.7, marginTop: 10 }}>• RR 各进程带权周转更均衡，公平性与响应能力好，适合分时系统，但平均周转更长。</Text>
+        <Text style={{ fontSize: 16, color: '#DCE9F8', lineHeight: 1.7, marginTop: 10 }}>• 若短进程持续到达，SRTF 仍可能使长进程长期等待（饥饿）。</Text>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 26, fontSize: 14, color: '#5B6B80' }}>07</Text>
+</Slide>

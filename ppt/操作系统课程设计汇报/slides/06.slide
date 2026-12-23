@@ -1,0 +1,78 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', left: 60, top: 44, width: 1160 }}>
+        <Text style={{ fontSize: 34, color: '#14447E', fontWeight: 'bold' }}>调度时间图</Text>
+        <Box style={{ width: 64, height: 3, background: '#2E7CE6', marginTop: 10 }} />
+        <Text style={{ fontSize: 16, color: '#5B6B80', marginTop: 10 }}>5 个进程：A(到达0,服务3) B(2,6) C(4,4) D(6,5) E(8,2)</Text>
+    </Box>
+    {/* SRTF 甘特图 */}
+    <Box style={{ position: 'absolute', left: 60, top: 138, width: 700, height: 400, background: '#F7FAFE', borderRadius: 10, padding: 18 }}>
+        <Text style={{ fontSize: 18, color: '#14447E', fontWeight: 'bold', marginBottom: 8 }}>SRTF 甘特图</Text>
+        <svg width={664} height={330} viewBox='0 0 664 330'>
+            <g fontFamily='Arial'>
+                {[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(t => (
+                    <line key={'g'+t} x1={40+t*30} y1='40' x2={40+t*30} y2='150' stroke='#DCE6F2' strokeWidth='1' />
+                ))}
+                <rect x='40' y='60' width='90' height='60' fill='#5B9BE8' />
+                <rect x='130' y='60' width='30' height='60' fill='#2E7CE6' />
+                <rect x='160' y='60' width='120' height='60' fill='#7FB2EC' />
+                <rect x='280' y='60' width='60' height='60' fill='#A7CDF2' />
+                <rect x='340' y='60' width='150' height='60' fill='#2E7CE6' />
+                <rect x='490' y='60' width='150' height='60' fill='#14447E' />
+                <g fill='#FFFFFF' fontSize='18' fontWeight='bold' textAnchor='middle'>
+                    <text x='85' y='98'>A</text><text x='145' y='98'>B</text><text x='220' y='98'>C</text>
+                    <text x='310' y='98'>E</text><text x='415' y='98'>B</text><text x='565' y='98'>D</text>
+                </g>
+                <g stroke='#14447E' strokeWidth='2' fill='none'>
+                    <path d='M40 150 L40 160 M130 150 L130 160 M160 150 L160 160 M280 150 L280 160 M340 150 L340 160 M490 150 L490 160 M640 150 L640 160' />
+                </g>
+                <g fill='#4A5568' fontSize='13' textAnchor='middle'>
+                    <text x='40' y='178'>0</text><text x='130' y='178'>3</text><text x='160' y='178'>4</text>
+                    <text x='280' y='178'>8</text><text x='340' y='178'>10</text><text x='490' y='178'>15</text><text x='640' y='178'>20</text>
+                </g>
+                <text x='40' y='222' fill='#14447E' fontSize='16' fontWeight='bold'>RR 甘特图（时间片 = 1）</text>
+                <line x1='40' y1='300' x2='640' y2='300' stroke='#DCE6F2' strokeWidth='1' />
+                <g fill='#2E7CE6'>
+                    <rect x='40' y='250' width='30' height='34'/><rect x='100' y='250' width='30' height='34'/>
+                    <rect x='130' y='250' width='30' height='34'/><rect x='190' y='250' width='30' height='34'/>
+                    <rect x='250' y='250' width='30' height='34'/><rect x='310' y='250' width='30' height='34'/>
+                    <rect x='370' y='250' width='30' height='34'/><rect x='430' y='250' width='30' height='34'/>
+                    <rect x='490' y='250' width='30' height='34'/><rect x='550' y='250' width='30' height='34'/>
+                </g>
+                <g fill='#7FB2EC'>
+                    <rect x='70' y='250' width='30' height='34'/><rect x='160' y='250' width='30' height='34'/>
+                    <rect x='220' y='250' width='30' height='34'/><rect x='280' y='250' width='30' height='34'/>
+                    <rect x='340' y='250' width='30' height='34'/><rect x='400' y='250' width='30' height='34'/>
+                    <rect x='460' y='250' width='30' height='34'/><rect x='520' y='250' width='30' height='34'/>
+                </g>
+                <g fill='#14447E'>
+                    <rect x='580' y='250' width='30' height='34'/><rect x='610' y='250' width='30' height='34'/>
+                </g>
+                <g fill='#FFFFFF' fontSize='12' fontWeight='bold' textAnchor='middle'>
+                    <text x='55' y='272'>A</text><text x='85' y='272'>B</text><text x='115' y='272'>A</text>
+                    <text x='145' y='272'>B</text><text x='175' y='272'>C</text><text x='205' y='272'>B</text>
+                    <text x='235' y='272'>D</text><text x='265' y='272'>C</text><text x='295' y='272'>B</text>
+                    <text x='325' y='272'>E</text><text x='355' y='272'>D</text><text x='385' y='272'>C</text>
+                    <text x='415' y='272'>B</text><text x='445' y='272'>E</text><text x='475' y='272'>D</text>
+                    <text x='505' y='272'>C</text><text x='535' y='272'>B</text><text x='595' y='272'>D</text>
+                </g>
+                <g fill='#4A5568' fontSize='12' textAnchor='middle'>
+                    <text x='40' y='308'>0</text><text x='160' y='308'>4</text><text x='280' y='308'>8</text>
+                    <text x='400' y='308'>12</text><text x='520' y='308'>16</text><text x='640' y='308'>20</text>
+                </g>
+            </g>
+        </svg>
+    </Box>
+    {/* 右侧截图证据 */}
+    <Box style={{ position: 'absolute', left: 784, top: 138, width: 436, height: 400, background: '#F7FAFE', borderRadius: 10, padding: 16 }}>
+        <Text style={{ fontSize: 18, color: '#14447E', fontWeight: 'bold', marginBottom: 10 }}>程序实测输出</Text>
+        <Box style={{ flexDirection: 'row', gap: 10, height: 330 }}>
+            <Image src="assets/srtf_result.png" style={{ width: 196, height: 300, objectFit: 'contain', background: '#1E1E1E', borderRadius: 4 }} />
+            <Image src="assets/rr_result.png" style={{ width: 196, height: 300, objectFit: 'contain', background: '#1E1E1E', borderRadius: 4 }} />
+        </Box>
+        <Text style={{ fontSize: 13, color: '#5B6B80', marginTop: 6, textAlign: 'center' }}>左：SRTF　右：RR</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 60, bottom: 30, width: 1160, background: '#EEF4FB', borderRadius: 8, padding: '12px 18px' }}>
+        <Text style={{ fontSize: 15, color: '#14447E' }}>SRTF 中短进程 E 在时刻 10 即完成；RR 中 A、B、C 多次切换，体现更好的公平性但延长了平均周转时间。</Text>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 8, fontSize: 14, color: '#5B6B80' }}>06</Text>
+</Slide>

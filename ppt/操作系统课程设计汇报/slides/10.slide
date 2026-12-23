@@ -1,0 +1,71 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', left: 60, top: 48, width: 1160 }}>
+        <Text style={{ fontSize: 34, color: '#14447E', fontWeight: 'bold' }}>同步与互斥机制</Text>
+        <Box style={{ width: 64, height: 3, background: '#2E7CE6', marginTop: 12 }} />
+        <Text style={{ fontSize: 17, color: '#5B6B80', marginTop: 12 }}>两线程均遵循「先同步信号量、后互斥信号量」的顺序</Text>
+    </Box>
+    {/* P/V 流程图 */}
+    <Box style={{ position: 'absolute', left: 60, top: 152, width: 740, height: 400, background: '#F7FAFE', borderRadius: 10, padding: 18 }}>
+        <svg width={704} height={364} viewBox='0 0 704 364'>
+            <g fontFamily='Microsoft YaHei'>
+                <text x='175' y='24' fill='#14447E' fontSize='19' fontWeight='bold' textAnchor='middle'>生产者线程</text>
+                <text x='525' y='24' fill='#14447E' fontSize='19' fontWeight='bold' textAnchor='middle'>消费者线程</text>
+
+                <rect x='95' y='40' width='160' height='44' rx='8' fill='#14447E'/>
+                <text x='175' y='68' fill='#FFFFFF' fontSize='16' textAnchor='middle'>生产一件产品</text>
+                <rect x='95' y='104' width='160' height='44' rx='8' fill='#FFF4E5' stroke='#D9534F' strokeWidth='1.5'/>
+                <text x='175' y='132' fill='#B03A2E' fontSize='16' textAnchor='middle'>P(s1) 申请空位</text>
+                <rect x='95' y='168' width='160' height='44' rx='8' fill='#E8F0FA' stroke='#2E7CE6' strokeWidth='1.5'/>
+                <text x='175' y='196' fill='#14447E' fontSize='16' textAnchor='middle'>P(mutex) 加锁</text>
+                <rect x='95' y='232' width='160' height='44' rx='8' fill='#FFFFFF' stroke='#5B6B80' strokeWidth='1.5'/>
+                <text x='175' y='260' fill='#1A2230' fontSize='14' textAnchor='middle'>写入 buffer[in]</text>
+                <rect x='95' y='296' width='160' height='44' rx='8' fill='#E8F0FA' stroke='#2E7CE6' strokeWidth='1.5'/>
+                <text x='175' y='324' fill='#14447E' fontSize='15' textAnchor='middle'>V(mutex) → V(s2)</text>
+
+                <rect x='445' y='40' width='160' height='44' rx='8' fill='#14447E'/>
+                <text x='525' y='68' fill='#FFFFFF' fontSize='16' textAnchor='middle'>等待产品</text>
+                <rect x='445' y='104' width='160' height='44' rx='8' fill='#FFF4E5' stroke='#D9534F' strokeWidth='1.5'/>
+                <text x='525' y='132' fill='#B03A2E' fontSize='16' textAnchor='middle'>P(s2) 申请产品</text>
+                <rect x='445' y='168' width='160' height='44' rx='8' fill='#E8F0FA' stroke='#2E7CE6' strokeWidth='1.5'/>
+                <text x='525' y='196' fill='#14447E' fontSize='16' textAnchor='middle'>P(mutex) 加锁</text>
+                <rect x='445' y='232' width='160' height='44' rx='8' fill='#FFFFFF' stroke='#5B6B80' strokeWidth='1.5'/>
+                <text x='525' y='260' fill='#1A2230' fontSize='14' textAnchor='middle'>取出 buffer[out]</text>
+                <rect x='445' y='296' width='160' height='44' rx='8' fill='#E8F0FA' stroke='#2E7CE6' strokeWidth='1.5'/>
+                <text x='525' y='324' fill='#14447E' fontSize='15' textAnchor='middle'>V(mutex) → V(s1)</text>
+
+                <g stroke='#5B6B80' strokeWidth='1.6' fill='none' markerEnd='url(#ar2)'>
+                    <path d='M175 84 L175 100'/><path d='M175 148 L175 164'/><path d='M175 212 L175 228'/><path d='M175 276 L175 292'/>
+                    <path d='M525 84 L525 100'/><path d='M525 148 L525 164'/><path d='M525 212 L525 228'/><path d='M525 276 L525 292'/>
+                </g>
+                <g stroke='#2E7CE6' strokeWidth='1.8' strokeDasharray='5,4' fill='none' markerEnd='url(#ar2)'>
+                    <path d='M255 318 C300 318 300 126 441 126'/>
+                    <path d='M445 318 C400 318 400 126 259 126'/>
+                </g>
+                <defs>
+                    <marker id='ar2' markerWidth='9' markerHeight='9' refX='7' refY='4.5' orient='auto'>
+                        <polygon points='0 0, 9 4.5, 0 9' fill='#2E7CE6' />
+                    </marker>
+                </defs>
+                <text x='350' y='222' fill='#2E7CE6' fontSize='12' textAnchor='middle'>V 唤醒</text>
+                <text x='350' y='242' fill='#2E7CE6' fontSize='12' textAnchor='middle'>对方</text>
+            </g>
+        </svg>
+    </Box>
+    {/* 右侧提示卡 */}
+    <Box style={{ position: 'absolute', left: 824, top: 152, width: 396, height: 400, flexDirection: 'column', gap: 16 }}>
+        <Box style={{ background: '#E8F0FA', borderRadius: 10, padding: 22, height: 176 }}>
+            <FAIcon name='check-circle' style={{ fill: '#2E7CE6', width: 26, height: 26 }} />
+            <Text style={{ fontSize: 19, color: '#14447E', fontWeight: 'bold', marginTop: 10 }}>正确顺序</Text>
+            <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 8, lineHeight: 1.6 }}>先 P 同步信号量检查资源，再 P(mutex) 进入临界区；退出时先 V(mutex) 再 V 同步信号量。</Text>
+        </Box>
+        <Box style={{ background: '#FFF4E5', borderRadius: 10, padding: 22, height: 208, border: '1px solid #F0C9A0' }}>
+            <FAIcon name='exclamation-circle' style={{ fill: '#D9534F', width: 26, height: 26 }} />
+            <Text style={{ fontSize: 19, color: '#B03A2E', fontWeight: 'bold', marginTop: 10 }}>顺序颠倒 → 死锁</Text>
+            <Text style={{ fontSize: 15, color: '#7A4B3A', marginTop: 8, lineHeight: 1.6 }}>若先 P(mutex) 再等待同步信号量，线程阻塞时将一直占用互斥锁，对方无法进入临界区，形成死锁。</Text>
+        </Box>
+    </Box>
+    <Box style={{ position: 'absolute', left: 60, bottom: 26, width: 1160, background: '#EEF4FB', borderRadius: 8, padding: '12px 18px' }}>
+        <Text style={{ fontSize: 15, color: '#14447E' }}>实现要点：用 while 循环而非 if 判断等待条件防止「虚假唤醒」；用 lock_guard / unique_lock 管理锁的生命周期。</Text>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 8, fontSize: 14, color: '#5B6B80' }}>10</Text>
+</Slide>

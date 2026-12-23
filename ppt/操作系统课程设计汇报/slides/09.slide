@@ -1,0 +1,77 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', left: 60, top: 48, width: 1160 }}>
+        <Text style={{ fontSize: 34, color: '#14447E', fontWeight: 'bold' }}>生产者—消费者模型</Text>
+        <Box style={{ width: 64, height: 3, background: '#2E7CE6', marginTop: 12 }} />
+        <Text style={{ fontSize: 17, color: '#5B6B80', marginTop: 12 }}>仓库容量 k = 5，生产者与消费者通过循环缓冲区协作</Text>
+    </Box>
+    {/* 结构模型图 */}
+    <Box style={{ position: 'absolute', left: 60, top: 152, width: 1160, height: 250, background: '#F7FAFE', borderRadius: 10, padding: 16 }}>
+        <svg width={1128} height={218} viewBox='0 0 1128 218'>
+            <g fontFamily='Microsoft YaHei'>
+                <rect x='20' y='55' width='170' height='86' rx='10' fill='#14447E' />
+                <text x='105' y='90' fill='#FFFFFF' fontSize='22' fontWeight='bold' textAnchor='middle'>生产者</text>
+                <text x='105' y='116' fill='#BFD6F2' fontSize='14' textAnchor='middle'>Producer</text>
+
+                <text x='278' y='60' fill='#2E7CE6' fontSize='15' textAnchor='middle'>in ↓</text>
+                <g>
+                    <rect x='230' y='70' width='80' height='62' rx='4' fill='#FFFFFF' stroke='#2E7CE6' strokeWidth='2'/>
+                    <rect x='320' y='70' width='80' height='62' rx='4' fill='#E8F0FA' stroke='#2E7CE6' strokeWidth='2'/>
+                    <rect x='410' y='70' width='80' height='62' rx='4' fill='#E8F0FA' stroke='#2E7CE6' strokeWidth='2'/>
+                    <rect x='500' y='70' width='80' height='62' rx='4' fill='#E8F0FA' stroke='#2E7CE6' strokeWidth='2'/>
+                    <rect x='590' y='70' width='80' height='62' rx='4' fill='#E8F0FA' stroke='#2E7CE6' strokeWidth='2'/>
+                </g>
+                <text x='450' y='52' fill='#14447E' fontSize='16' fontWeight='bold' textAnchor='middle'>循环缓冲区 buffer（k = 5）</text>
+                <text x='538' y='60' fill='#D9534F' fontSize='15' textAnchor='middle'>out ↓</text>
+
+                <rect x='720' y='55' width='170' height='86' rx='10' fill='#14447E' />
+                <text x='805' y='90' fill='#FFFFFF' fontSize='22' fontWeight='bold' textAnchor='middle'>消费者</text>
+                <text x='805' y='116' fill='#BFD6F2' fontSize='14' textAnchor='middle'>Consumer</text>
+
+                <g stroke='#2E7CE6' strokeWidth='2.5' fill='none' markerEnd='url(#ar)'>
+                    <path d='M190 98 L226 98' /><path d='M670 98 L716 98' />
+                </g>
+                <defs>
+                    <marker id='ar' markerWidth='10' markerHeight='10' refX='8' refY='5' orient='auto'>
+                        <polygon points='0 0, 10 5, 0 10' fill='#2E7CE6' />
+                    </marker>
+                </defs>
+
+                <rect x='230' y='165' width='180' height='40' rx='6' fill='#FFF4E5' stroke='#D9534F' strokeWidth='1.5'/>
+                <text x='320' y='191' fill='#B03A2E' fontSize='15' textAnchor='middle'>s1 = k　空位数</text>
+                <rect x='430' y='165' width='180' height='40' rx='6' fill='#E8F0FA' stroke='#2E7CE6' strokeWidth='1.5'/>
+                <text x='520' y='191' fill='#14447E' fontSize='15' textAnchor='middle'>mutex = 1　互斥锁</text>
+                <rect x='630' y='165' width='180' height='40' rx='6' fill='#FFF4E5' stroke='#D9534F' strokeWidth='1.5'/>
+                <text x='720' y='191' fill='#B03A2E' fontSize='15' textAnchor='middle'>s2 = 0　产品数</text>
+            </g>
+        </svg>
+    </Box>
+    {/* 信号量说明表 */}
+    <Box style={{ position: 'absolute', left: 60, top: 418, width: 1160, height: 200 }}>
+        <Table
+            style={{ width: '100%', height: '100%' }}
+            defaultTextStyle={{ fontSize: 16, textAlign: 'center', color: '#1A2230' }}
+            defaultCellStyle={{ border: { left: { width: 1, color: '#D6E4F5' }, right: { width: 1, color: '#D6E4F5' }, top: { width: 1, color: '#D6E4F5' }, bottom: { width: 1, color: '#D6E4F5' } } }}
+            cells={[
+                [
+                    { text: '信号量', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#14447E' } } },
+                    { text: '含义', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#14447E' } } },
+                    { text: '初值', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#14447E' } } },
+                    { text: '主要使用者', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#14447E' } } },
+                ],
+                ['s1', '空闲缓冲区数量（空位）', 'k', '生产者 P，消费者 V'],
+                [
+                    { text: 's2', cellStyle: { background: { color: '#F4F8FD' } } },
+                    { text: '已存放的产品数量', cellStyle: { background: { color: '#F4F8FD' } } },
+                    { text: '0', cellStyle: { background: { color: '#F4F8FD' } } },
+                    { text: '消费者 P，生产者 V', cellStyle: { background: { color: '#F4F8FD' } } },
+                ],
+                ['mutex', '缓冲区互斥访问标志', '1', '生产者与消费者'],
+            ]}
+        />
+    </Box>
+    <Box style={{ position: 'absolute', left: 60, bottom: 26, flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+        <FAIcon name='info-circle' style={{ fill: '#2E7CE6', width: 18, height: 18 }} />
+        <Text style={{ fontSize: 15, color: '#5B6B80' }}>同步关系：消费者仅在非空时取、生产者仅在非满时放；互斥关系：同一时刻只允许一个进程访问缓冲区。</Text>
+    </Box>
+    <Text style={{ position: 'absolute', right: 60, bottom: 26, fontSize: 14, color: '#5B6B80' }}>09</Text>
+</Slide>
