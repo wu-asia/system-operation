@@ -94,7 +94,7 @@ void consumer() {
         out = (out + 1) % K;
         count--;
 
-        cout << "[消费] 产品 " << item
+        cout << "(消费) 产品 " << item
              << "，当前库存：" << count << "/" << K << endl;
 
         // 通知生产者有空位
