@@ -241,35 +241,7 @@
 
 \subsection{结果对比与分析}
 
-将两种算法的平均指标绘制成柱状图，如图~\ref{fig:scheduling-compare} 所示。
-
-\begin{figure}[H]
-    \centering
-    \begin{tikzpicture}
-        \begin{axis}[
-            ybar,
-            bar width=18pt,
-            width=9cm,
-            height=5.2cm,
-            symbolic x coords={平均周转时间,平均带权周转时间},
-            xtick=data,
-            ymin=0, ymax=12,
-            ylabel={数值},
-            nodes near coords,
-            nodes near coords align={vertical},
-            legend pos=north west,
-            enlarge x limits=0.4
-        ]
-        \addplot[fill=blue!55] coordinates {(平均周转时间,7.20) (平均带权周转时间,1.59)};
-        \addplot[fill=orange!70] coordinates {(平均周转时间,10.80) (平均带权周转时间,2.71)};
-        \legend{SRTF, RR}
-        \end{axis}
-    \end{tikzpicture}
-    \caption{两种调度算法平均性能对比}
-    \label{fig:scheduling-compare}
-\end{figure}
-
-从表~\ref{tab:srtf-result}、表~\ref{tab:rr-result} 与图~\ref{fig:scheduling-compare} 可以看出：
+从表~\ref{tab:srtf-result} 与表~\ref{tab:rr-result} 可以看出：
 
 \begin{enumerate}
     \item SRTF 的平均周转时间为 7.20，平均带权周转时间为 1.59；
