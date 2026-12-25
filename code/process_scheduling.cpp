@@ -13,9 +13,9 @@ struct Process {
     int arrivalTime;                 // 到达时间
     int serviceTime;                 // 服务时间
     int remainingTime;                // 剩余服务时间
-    int completionTime = 0;          // 完成时间
-    int turnaroundTime = 0;          // 周转时间
-    double weightedTurnaroundTime = 0.0; // 带权周转时间
+    int completionTime;          // 完成时间
+    int turnaroundTime;          // 周转时间
+    double weightedTurnaroundTime; // 带权周转时间
 };
 
 // 调度时间片记录

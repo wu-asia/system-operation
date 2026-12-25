@@ -37,7 +37,7 @@ void producer() {
         unique_lock<mutex> lock(mtx);
 
         // 仓库已满，生产者等待
-        while (count == K) {
+        while (std::count == K) {
             cout << "(阻塞)生产者：仓库已满，等待空位。" << endl;
             notFull.wait(lock);
             if (count < K) {
